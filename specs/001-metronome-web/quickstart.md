@@ -2,29 +2,31 @@
 
 ## 建置與開發（本地）
 
-1. 初始化專案（Vite + React + TypeScript）
+此儲存庫已包含 Vite + React + TypeScript 的最小骨架；以下為快速上手步驟。
+
+1. 安裝相依
 
 ```bash
-# 建議使用 pnpm 或 npm
-npm create vite@latest metronome -- --template react-ts
-cd metronome
-```
-
-2. 安裝相依
-
-```bash
+# 使用 npm
 npm install
-npm install -D tailwindcss postcss autoprefixer
-npm install @shadcn/ui clsx
-npm install vitest @testing-library/react @testing-library/jest-dom
 ```
 
-3. 設定 TailwindCSS（依官方文件）並套用 shadcn 元件
-
-4. 開發
+2. 開發
 
 ```bash
 npm run dev
+```
+
+3. 建置
+
+```bash
+npm run build
+```
+
+4. 預覽
+
+```bash
+npm run preview
 ```
 
 5. 執行測試
