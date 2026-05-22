@@ -1,17 +1,26 @@
-import React, { useState } from 'react'
+import React from 'react'
 
-export default function TimeSignatureToggle() {
-  const [ts, setTs] = useState(4)
+type Props = {
+  value: 3 | 4
+  onChange: (value: 3 | 4) => void
+}
 
+export default function TimeSignatureToggle({ value, onChange }: Props) {
   return (
-    <div className="flex items-center gap-2">
-      <label className="text-sm">Time Sig</label>
-      <select value={ts} onChange={(e) => setTs(Number(e.target.value))}>
-        <option value={2}>2/4</option>
-        <option value={3}>3/4</option>
-        <option value={4}>4/4</option>
-        <option value={6}>6/8</option>
-      </select>
+    <div className="flex items-center gap-3">
+      <label className="text-sm font-medium">Time signature</label>
+      <div className="flex gap-2">
+        {[3, 4].map((option) => (
+          <button
+            key={option}
+            type="button"
+            onClick={() => onChange(option as 3 | 4)}
+            className={`rounded-full px-4 py-2 text-sm font-semibold ${value === option ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-700'}`}
+          >
+            {option}/4
+          </button>
+        ))}
+      </div>
     </div>
   )
 }

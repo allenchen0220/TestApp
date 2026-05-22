@@ -1,14 +1,4 @@
-import { useEffect, useRef } from 'react'
-
-export function useAnimationSync(cb: (t: number) => void) {
-  const rafRef = useRef<number | null>(null)
-
-  useEffect(() => {
-    function loop(t: number) {
-      cb(t)
-      rafRef.current = requestAnimationFrame(loop)
-    }
-    rafRef.current = requestAnimationFrame(loop)
-    return () => { if (rafRef.current) cancelAnimationFrame(rafRef.current) }
-  }, [cb])
+// no-op placeholder for future visual sync improvements
+export function useAnimationSync() {
+  // This hook is intentionally left minimal; visual state is driven by engine callbacks.
 }
